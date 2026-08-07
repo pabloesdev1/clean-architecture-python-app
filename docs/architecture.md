@@ -1,18 +1,3 @@
-<!-- # APP
-- Python
-
-## Arquitectura
-Clean Architencture
-
-## Inicio de sesion:
-![alt text](image.png)
-
-### Presione el botón Authorize
-#### user:       test@gmail.com
-#### password:   test
- -->
-
-
 # Arquitectura de la aplicación
 
 Arquitectura basada en **Clean Architecture**, organizada en 4 capas. La regla principal: las dependencias siempre apuntan hacia adentro (Framework → Application → Domain), nunca al revés — Domain no conoce nada de las capas externas.
