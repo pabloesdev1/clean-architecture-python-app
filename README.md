@@ -8,7 +8,7 @@ Para ejecutar la aplicación:
 docker compose up --build -d
 ```
 
-## Documentación de la API
+## Acceder a Swagger Doc:
 Una vez iniciada la aplicación, acceder a Swagger:
 [http://localhost:9200/api/docs](http://localhost:9200/api/docs)
 
