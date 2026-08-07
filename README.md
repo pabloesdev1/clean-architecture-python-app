@@ -10,7 +10,7 @@ docker compose up --build -d
 
 ## Documentación de la API
 Una vez iniciada la aplicación, acceder a Swagger:
-[text](http://localhost:9200/api/docs)
+[](http://localhost:9200/api/docs)
 
 
 ## En swagger autenticarse con las siguientes credenciales (En Authorize):
