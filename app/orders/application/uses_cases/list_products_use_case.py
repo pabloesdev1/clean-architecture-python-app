@@ -1,7 +1,7 @@
 import uuid
 from pydantic import BaseModel
 from app.orders.domain.models.user import User
-from app.orders.domain.product_repository import ProductRepository
+from app.orders.domain.contracts.product_repository import ProductRepository
 
 
 class ListProductsOutput(BaseModel):

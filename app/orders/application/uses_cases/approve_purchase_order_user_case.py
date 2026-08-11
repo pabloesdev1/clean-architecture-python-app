@@ -1,7 +1,7 @@
 import uuid
 from pydantic import BaseModel
 from app.orders.domain.models.user import User
-from app.orders.domain.purchase_order_repository import PurchaseOrderRepository
+from app.orders.domain.contracts.purchase_order_repository import PurchaseOrderRepository
 
 
 class ApprovePurchaseOrderInput(BaseModel):

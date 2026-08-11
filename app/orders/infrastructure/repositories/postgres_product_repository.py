@@ -1,7 +1,7 @@
 import uuid
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-from app.orders.domain.product_repository import ProductRepository
+from app.orders.domain.contracts.product_repository import ProductRepository
 from app.orders.domain.models.product import Product
 from app.orders.infrastructure.models.product import Product as ProductModel
 from app.orders.infrastructure.mappers.mappers import product_to_domain

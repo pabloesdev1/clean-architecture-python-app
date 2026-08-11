@@ -3,8 +3,8 @@ from pydantic import BaseModel
 from app.orders.domain.models.user import User
 from app.orders.domain.models.purchase_order_line import PurchaseOrderLine
 from app.orders.domain.models.value_objects.quantity import Quantity
-from app.orders.domain.purchase_order_repository import PurchaseOrderRepository
-from app.orders.domain.product_repository import ProductRepository
+from app.orders.domain.contracts.purchase_order_repository import PurchaseOrderRepository
+from app.orders.domain.contracts.product_repository import ProductRepository
 
 
 class AddLineToPurchaseOrderInput(BaseModel):

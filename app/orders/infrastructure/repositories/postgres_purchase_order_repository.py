@@ -1,7 +1,7 @@
 import uuid
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-from app.orders.domain.purchase_order_repository import PurchaseOrderRepository
+from app.orders.domain.contracts.purchase_order_repository import PurchaseOrderRepository
 from app.orders.domain.models.purchase_order import PurchaseOrder
 from app.orders.domain.models.purchase_order_line import PurchaseOrderLine
 from app.orders.infrastructure.models.purchase_order import PurchaseOrder as PurchaseOrderModel
