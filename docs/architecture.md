@@ -55,7 +55,7 @@ Expone la aplicación a los usuarios finales vía HTTP, usando FastAPI.
 API Router principal que agrupa las rutas de autenticación y de órdenes de compra.
 
 # Diagrama de Arquitectura
-![alt text](diagram-v2.png)
+![alt text](diagram-v3.png)
 
 
 # Estructura de directorios
