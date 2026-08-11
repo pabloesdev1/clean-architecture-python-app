@@ -55,7 +55,7 @@ Expone la aplicación a los usuarios finales vía HTTP, usando FastAPI.
 API Router principal que agrupa las rutas de autenticación y de órdenes de compra.
 
 # Diagrama de Arquitectura
-![alt text](diagram.png)
+![alt text](diagram-v2.png)
 
 
 # Estructura de directorios
@@ -84,8 +84,9 @@ project/
 │       │   │   └── user.py
 │       │   ├── services/
 │       │   │   └── purchase_order_reception_service.py
-│       │   ├── product_repository.py
-│       │   └── purchase_order_repository.py
+│       │   └── contracts/
+│       │       ├── product_repository.py
+│       │       └── purchase_order_repository.py
 │       ├── infrastructure/
 │       │   ├── mappers/
 │       │   │   └── mappers.py
@@ -96,7 +97,9 @@ project/
 │       │   │   ├── purchase_order_lines.py
 │       │   │   ├── stock_movement.py
 │       │   │   └── user.py
-│       │   ├── repositories
+│       │   ├── repositories/
+│       │   │   ├── product_repository_impl.py
+│       │   │   └── purchase_order_repository_impl.py
 │       │   ├── base.py
 │       │   ├── database.py
 │       │   └── security.py
