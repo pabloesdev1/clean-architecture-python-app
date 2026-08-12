@@ -96,3 +96,20 @@ jobs:
           - name: Clean up Docker resources
             if: always()
             run: docker compose down -v
+
+  push:
+        runs-on: ubuntu-latest
+        needs: build
+
+        steps:
+          - name: "Push Image to Registry"
+            run: echo 'building docker image...'
+    
+  deploy:
+        runs-on: ubuntu-latest
+        needs: push
+
+        steps:
+          - name: "Deploy application"
+            run: echo 'depplting app...'
+    

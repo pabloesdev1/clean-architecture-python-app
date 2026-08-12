@@ -62,73 +62,81 @@ API Router principal que agrupa las rutas de autenticación y de órdenes de com
 
 ```text
 project/
+├── .github/
+│   └── workflows/
+│       └── cicd.yaml
 ├── app/
+│   ├── orders/
+│   │   ├── application/
+│   │   │   └── use_cases/
+│   │   │       ├── add_line_to_purchase_order_use_case.py
+│   │   │       ├── approve_purchase_order_use_case.py
+│   │   │       ├── cancel_purchase_order_use_case.py
+│   │   │       ├── create_purchase_order_use_case.py
+│   │   │       └── receive_purchase_order_use_case.py
+│   │   ├── domain/
+│   │   │   ├── contracts/
+│   │   │   │   ├── product_repository.py
+│   │   │   │   └── purchase_order_repository.py
+│   │   │   ├── exceptions/
+│   │   │   │   ├── product_exceptions.py
+│   │   │   │   └── purchase_order_exceptions.py
+│   │   │   ├── models/
+│   │   │   │   ├── value_objects/
+│   │   │   │   │   └── quantity.py
+│   │   │   │   ├── common.py
+│   │   │   │   ├── product.py
+│   │   │   │   ├── purchase_order.py
+│   │   │   │   ├── purchase_order_line.py
+│   │   │   │   ├── stock_movement.py
+│   │   │   │   └── user.py
+│   │   │   └── services/
+│   │   │       └── purchase_order_reception_service.py
+│   │   ├── infrastructure/
+│   │   │   ├── mappers/
+│   │   │   │   └── mappers.py
+│   │   │   ├── models/
+│   │   │   │   ├── common.py
+│   │   │   │   ├── product.py
+│   │   │   │   ├── purchase_order.py
+│   │   │   │   ├── purchase_order_lines.py
+│   │   │   │   ├── stock_movement.py
+│   │   │   │   └── user.py
+│   │   │   ├── repositories/
+│   │   │   │   ├── product_repository_impl.py
+│   │   │   │   └── purchase_order_repository_impl.py
+│   │   │   ├── database.py
+│   │   │   └── security.py
+│   │   └── interface/
+│   │       └── api/
+│   │           └── v1/
+│   │               ├── routes/
+│   │               │   ├── auth.py
+│   │               │   └── orders.py
+│   │               ├── dependencies.py
+│   │               └── router.py
+│   ├── main.py
+│   └── settings.py
+├── scripts/
+├── docs/
+├── tests/
 │   └── orders/
 │       ├── application/
 │       │   └── use_cases/
-│       │       ├── add_line_to_purchase_order_use_case.py
-│       │       ├── approve_purchase_order_use_case.py
-│       │       ├── cancel_purchase_order_use_case.py
-│       │       ├── create_purchase_order_use_case.py
-│       │       └── receive_purchase_order_use_case.py
+│       │       ├── test_approve_purchase_order_use_case.py
+│       │       └── ...
 │       ├── domain/
-│       │   ├── exceptions/
 │       │   ├── models/
-│       │   │   ├── value_objects/
-│       │   │   │   └── quantity.py
-│       │   │   ├── common.py
-│       │   │   ├── product.py
-│       │   │   ├── purchase_order.py
-│       │   │   ├── purchase_order_line.py
-│       │   │   ├── stock_movement.py
-│       │   │   └── user.py
-│       │   ├── services/
-│       │   │   └── purchase_order_reception_service.py
+│       │   │   ├── test_product.py
+│       │   │   └── ...
 │       │   └── contracts/
-│       │       ├── product_repository.py
-│       │       └── purchase_order_repository.py
-│       ├── infrastructure/
-│       │   ├── mappers/
-│       │   │   └── mappers.py
-│       │   ├── models/
-│       │   │   ├── common.py
-│       │   │   ├── product.py
-│       │   │   ├── purchase_order.py
-│       │   │   ├── purchase_order_lines.py
-│       │   │   ├── stock_movement.py
-│       │   │   └── user.py
-│       │   ├── repositories/
-│       │   │   ├── product_repository_impl.py
-│       │   │   └── purchase_order_repository_impl.py
-│       │   ├── base.py
-│       │   ├── database.py
-│       │   └── security.py
-│       └── interface/
-│           └── api/
-│               └── v1/
-│                   ├── routes/
-│                   │   ├── auth.py
-│                   │   └── orders.py
-│                   ├── dependencies.py
-│                   └── router.py
-├── scripts/
-├── settings/
-└── tests/
-    └── orders/
-        ├── application/
-        │   └── use_cases/
-        │       ├── test_add_line_to_purchase_order_use_case.py
-        │       ├── test_approve_purchase_order_use_case.py
-        │       ├── test_cancel_purchase_order_use_case.py
-        │       ├── test_create_purchase_order_use_case.py
-        │       └── test_receive_purchase_order_use_case.py
-        └── domain/
-            ├── models/
-            │   ├── test_product.py
-            │   ├── test_purchase_order.py
-            │   ├── test_purchase_order_line.py
-            │   ├── test_stock_movement.py
-            │   └── test_user.py
-            └── services/
-                └── test_purchase_order_reception_service.py
+│       │       ├── test_product_repository.py
+│       │       └── ...
+│       └── fakes/
+│           ├── fake_product_repository.py
+│           ├── fake_purchase_order_repository.py
+│           └── ...
+├── .env
+├── docker-compose.yml
+└── Dockerfile
 ```
