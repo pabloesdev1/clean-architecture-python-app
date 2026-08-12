@@ -51,3 +51,44 @@ jobs:
 
       - name: Run tests
         run: uv run pytest tests
+    
+  build:
+        runs-on: ubuntu-latest
+
+        steps:
+          - name: Checkout code
+            uses: actions/checkout@v4
+
+          - name: Create temporary .env file
+            run: |
+                echo "POSTGRES_USER=test" >> .env
+                echo "POSTGRES_PASSWORD=test" >> .env
+                echo "POSTGRES_DB=test_db" >> .env
+                echo "APP_ENV=prod" >> .env
+
+          - name: Build Docker images
+            run: docker compose build
+
+          - name: Start services in background
+            run: docker compose up -d
+
+          - name: Verify App Health
+            run: |
+                # Intenta conectarse al puerto 9200 durante 30 segundos max
+                for i in {1..10}; do
+                    if curl -f http://localhost:9200/docs > /dev/null 2>&1; then
+                    echo "La aplicación está corriendo y responde correctamente."
+                    exit 0
+                    fi
+                    echo "Esperando a que la aplicación inicie (intento $i)..."
+                    sleep 3
+                done
+            
+                echo "La aplicación falló al iniciar."
+                echo "FastAPI logs"
+                docker compose logs app
+                exit 1
+
+          - name: Clean up Docker resources
+            if: always()
+            run: docker compose down -v
