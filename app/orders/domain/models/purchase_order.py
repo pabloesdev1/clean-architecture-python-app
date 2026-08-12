@@ -1,6 +1,11 @@
 from enum import Enum
 from app.orders.domain.models.common import AbstractModel
 from app.orders.domain.models.purchase_order_line import PurchaseOrderLine
+from app.orders.domain.exceptions.purchase_order_exceptions import (
+    PurchaseOrderNotPendingError,
+    EmptyPurchaseOrderError,
+    InvalidPurchaseOrderStatusTransitionError
+)
 
 
 class PurchaseOrderStatus(Enum):
@@ -35,16 +40,16 @@ class PurchaseOrder(AbstractModel):
 
     def add_line(self, line: PurchaseOrderLine) -> None:
         if self.status != PurchaseOrderStatus.PENDING:
-            raise ValueError("Cannot modify a non-pending order.")
+            raise PurchaseOrderNotPendingError("Cannot modify a non-pending order.")
         self.purchase_order_lines.append(line)
 
     def receive(self) -> None:
         if self.status != PurchaseOrderStatus.APPROVED:
-            raise ValueError("Order must be approved before receiving.")
+            raise InvalidPurchaseOrderStatusTransitionError("Order must be approved before receiving.")
         self.status = PurchaseOrderStatus.RECEIVED
 
     def approve(self) -> None:
         """ No se puede aprobar una orden sin items """
         if not self.purchase_order_lines:
-            raise ValueError("Cannot approve an order with no lines.")
+            raise EmptyPurchaseOrderError("Cannot approve an order with no lines.")
         self.status = PurchaseOrderStatus.APPROVED

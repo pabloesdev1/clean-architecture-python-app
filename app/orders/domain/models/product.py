@@ -1,5 +1,5 @@
 from app.orders.domain.models.common import AbstractModel
-
+from app.orders.domain.exceptions.product_exceptions import InvalidProductDataError
 
 class Product(AbstractModel):
     def __init__(
@@ -16,16 +16,16 @@ class Product(AbstractModel):
         super().__init__(**kwargs)
 
         if not name.strip():
-            raise ValueError("Product name cannot be empty.")
+            raise InvalidProductDataError("Product name cannot be empty.")
 
         if available_quantity < 0:
-            raise ValueError("Available quantity cannot be negative.")
+            raise InvalidProductDataError("Available quantity cannot be negative.")
 
         if reserved_quantity < 0:
-            raise ValueError("Reserved quantity cannot be negative.")
+            raise InvalidProductDataError("Reserved quantity cannot be negative.")
 
         if price < 0:
-            raise ValueError("Price cannot be negative.")
+            raise InvalidProductDataError("Price cannot be negative.")
 
         self.name = name
         self.price = price

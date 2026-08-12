@@ -1,7 +1,7 @@
 from app.orders.domain.models.product import Product
 from app.orders.domain.models.value_objects.quantity import Quantity
 from app.orders.domain.models.common import AbstractModel
-
+from app.orders.domain.exceptions.purchase_order_exceptions import InvalidPurchaseOrderLineError
 
 class PurchaseOrderLine(AbstractModel):
 
@@ -15,7 +15,8 @@ class PurchaseOrderLine(AbstractModel):
         super().__init__(**kwargs)
         
         if unit_price < 0:
-            raise ValueError("Unit price cannot be negative.")
+            raise InvalidPurchaseOrderLineError("Unit price cannot be negative.")
+
         self.product = product
         self.quantity = quantity
         self.unit_price = unit_price
