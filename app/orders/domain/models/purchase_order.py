@@ -15,13 +15,6 @@ class PurchaseOrderStatus(Enum):
     CANCELLED = "cancelled"
 
 
-class PurchaseOrderStatus(Enum):
-    PENDING = "pending" # crear
-    APPROVED = "approved" # aprobar
-    CANCELLED = "cancelled" # anular
-    RECEIVED = "received"
-
-
 class PurchaseOrder(AbstractModel):
     def __init__(
         self,
@@ -53,3 +46,8 @@ class PurchaseOrder(AbstractModel):
         if not self.purchase_order_lines:
             raise EmptyPurchaseOrderError("Cannot approve an order with no lines.")
         self.status = PurchaseOrderStatus.APPROVED
+
+    def cancel(self) -> None:
+        if self.status == PurchaseOrderStatus.RECEIVED:
+            raise InvalidPurchaseOrderStatusTransitionError("Cannot cancel a received order.")
+        self.status = PurchaseOrderStatus.CANCELLED
