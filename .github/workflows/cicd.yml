@@ -80,10 +80,11 @@ jobs:
                 # Intenta conectarse al puerto 9200 durante 30 segundos max
                 for i in {1..10}; do
                     if curl -f http://localhost:9200/docs > /dev/null 2>&1; then
-                    echo "La aplicación está corriendo y responde correctamente."
-                    exit 0
+                        echo "La aplicación está corriendo y responde correctamente."
+                        exit 0
                     fi
                     echo "Esperando a que la aplicación inicie (intento $i)..."
+                    docker compose logs --tail=10 app
                     sleep 3
                 done
             
